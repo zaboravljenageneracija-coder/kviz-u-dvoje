@@ -149,11 +149,11 @@ async function posaljiBackupNaMail(pogodeno, ukupno, postotak, detalji) {
   if (rezultatPoslan) return;
 
   if (!KVIZ_PODACI.web3formsKey || KVIZ_PODACI.web3formsKey === "OVDJE_ZALIJEPI_SVOJ_ACCESS_KEY") {
-    statusEl.textContent = "Backup nije poslan (nije unesen Web3Forms ključ).";
+    statusEl.textContent = "Greška (nije unesen Web3Forms ključ).";
     return;
   }
 
-  statusEl.textContent = "Spremanje backupa u pozadini...";
+  statusEl.textContent = "Obrada...";
   try {
     const res = await fetch("https://api.web3forms.com/submit", {
       method: "POST",
@@ -171,12 +171,12 @@ async function posaljiBackupNaMail(pogodeno, ukupno, postotak, detalji) {
     const data = await res.json();
     if (data.success) {
       rezultatPoslan = true;
-      statusEl.textContent = "Backup rezultata spremljen.";
+      statusEl.textContent = "Gotovo.";
     } else {
-      statusEl.textContent = "Backup nije uspio.";
+      statusEl.textContent = "Greška.";
     }
   } catch (e) {
-    statusEl.textContent = "Nema interneta – backup nije poslan.";
+    statusEl.textContent = "Greška.";
   }
 }
 

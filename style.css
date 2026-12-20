@@ -1,0 +1,25 @@
+* { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+body { margin: 0; background: #f4f6f9; color: #1e293b; display: flex; justify-content: center; min-height: 100vh; }
+.container { width: 100%; max-width: 480px; padding: 24px 20px; background: #fff; min-height: 100vh; display: flex; flex-direction: column; }
+.screen { display: none; flex-direction: column; gap: 16px; }
+.screen.active { display: flex; }
+.screen.center { justify-content: center; text-align: center; flex: 1; }
+h1 { margin: 0; font-size: 1.7rem; text-align: center; }
+h2 { font-size: 1.25rem; line-height: 1.4; margin: 10px 0; }
+.subtitle { margin: 0; text-align: center; color: #64748b; }
+.stack { display: flex; flex-direction: column; gap: 12px; }
+input { padding: 14px; font-size: 1rem; border: 2px solid #cbd5e1; border-radius: 10px; width: 100%; }
+input:focus { outline: none; border-color: #2563eb; }
+.header { display: flex; justify-content: space-between; font-size: 0.9rem; color: #64748b; font-weight: 600; border-bottom: 1px solid #e2e8f0; padding-bottom: 10px; }
+.btn { padding: 15px; font-size: 1rem; font-weight: 600; border: none; border-radius: 10px; cursor: pointer; text-align: left; }
+.btn.primary { background: #2563eb; color: #fff; text-align: center; }
+.btn.secondary { background: #e2e8f0; color: #1e293b; text-align: center; margin-top: 8px; }
+.answer-btn { background: #f1f5f9; color: #1e293b; border: 2px solid #e2e8f0; }
+.answer-btn.selected { background: #dbeafe; border-color: #2563eb; color: #1e40af; }
+.hidden { display: none; }
+.score-big { font-size: 2.2rem; font-weight: 800; text-align: center; color: #2563eb; margin: 4px 0 0; }
+.percent-text { text-align: center; font-size: 1.1rem; font-weight: 600; margin: 0; color: #334155; }
+.status-msg { text-align: center; font-size: 0.85rem; color: #64748b; margin: 0; }
+.review-item { padding: 12px; border-radius: 8px; background: #f8fafc; border-left: 4px solid #cbd5e1; font-size: 0.9rem; line-height: 1.4; }
+.review-item.ok { border-left-color: #16a34a; }
+.review-item.bad { border-left-color: #dc2626; }

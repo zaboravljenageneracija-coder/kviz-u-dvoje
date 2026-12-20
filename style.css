@@ -1,25 +1,235 @@
-* { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-body { margin: 0; background: #f4f6f9; color: #1e293b; display: flex; justify-content: center; min-height: 100vh; }
-.container { width: 100%; max-width: 480px; padding: 24px 20px; background: #fff; min-height: 100vh; display: flex; flex-direction: column; }
-.screen { display: none; flex-direction: column; gap: 16px; }
-.screen.active { display: flex; }
-.screen.center { justify-content: center; text-align: center; flex: 1; }
-h1 { margin: 0; font-size: 1.7rem; text-align: center; }
-h2 { font-size: 1.25rem; line-height: 1.4; margin: 10px 0; }
-.subtitle { margin: 0; text-align: center; color: #64748b; }
-.stack { display: flex; flex-direction: column; gap: 12px; }
-input { padding: 14px; font-size: 1rem; border: 2px solid #cbd5e1; border-radius: 10px; width: 100%; }
-input:focus { outline: none; border-color: #2563eb; }
-.header { display: flex; justify-content: space-between; font-size: 0.9rem; color: #64748b; font-weight: 600; border-bottom: 1px solid #e2e8f0; padding-bottom: 10px; }
-.btn { padding: 15px; font-size: 1rem; font-weight: 600; border: none; border-radius: 10px; cursor: pointer; text-align: left; }
-.btn.primary { background: #2563eb; color: #fff; text-align: center; }
-.btn.secondary { background: #e2e8f0; color: #1e293b; text-align: center; margin-top: 8px; }
-.answer-btn { background: #f1f5f9; color: #1e293b; border: 2px solid #e2e8f0; }
-.answer-btn.selected { background: #dbeafe; border-color: #2563eb; color: #1e40af; }
-.hidden { display: none; }
-.score-big { font-size: 2.2rem; font-weight: 800; text-align: center; color: #2563eb; margin: 4px 0 0; }
-.percent-text { text-align: center; font-size: 1.1rem; font-weight: 600; margin: 0; color: #334155; }
-.status-msg { text-align: center; font-size: 0.85rem; color: #64748b; margin: 0; }
-.review-item { padding: 12px; border-radius: 8px; background: #f8fafc; border-left: 4px solid #cbd5e1; font-size: 0.9rem; line-height: 1.4; }
-.review-item.ok { border-left-color: #16a34a; }
-.review-item.bad { border-left-color: #dc2626; }
+* {
+  box-sizing: border-box;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  background: linear-gradient(160deg, #eff6ff 0%, #fdf2f8 55%, #f8fafc 100%);
+  color: #0f172a;
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+.container {
+  width: 100%;
+  max-width: 480px;
+  padding: 24px 18px 32px;
+  background: #ffffff;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 12px 36px rgba(15, 23, 42, 0.08);
+}
+
+.screen {
+  display: none;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.screen.active {
+  display: flex;
+  animation: fadeIn 0.2s ease-out;
+}
+
+.screen.center {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  flex: 1;
+  gap: 18px;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+h1 {
+  margin: 4px 0 0;
+  font-size: 1.8rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-align: center;
+  color: #0f172a;
+}
+
+h2 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1.38;
+  margin: 6px 0 4px;
+  color: #0f172a;
+}
+
+.subtitle {
+  margin: 0 0 4px;
+  text-align: center;
+  color: #64748b;
+  font-size: 0.96rem;
+  line-height: 1.45;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+input {
+  padding: 14px 16px;
+  font-size: 1rem;
+  border: 2px solid #e2e8f0;
+  border-radius: 14px;
+  width: 100%;
+  background: #f8fafc;
+  color: #0f172a;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+input:focus {
+  outline: none;
+  border-color: #ec4899;
+  background: #ffffff;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: #475569;
+  font-weight: 700;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 999px;
+  padding: 9px 14px;
+}
+
+.btn {
+  padding: 15px 16px;
+  font-size: 1rem;
+  font-weight: 650;
+  border: none;
+  border-radius: 14px;
+  cursor: pointer;
+  text-align: left;
+  transition: transform 0.1s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+.btn:active {
+  transform: scale(0.985);
+}
+
+.btn.primary {
+  background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
+  color: #ffffff;
+  text-align: center;
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.22);
+}
+
+#category-list .btn.primary {
+  text-align: left;
+  padding: 16px 18px;
+  background: #ffffff;
+  color: #0f172a;
+  border: 2px solid #e2e8f0;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+  position: relative;
+}
+
+#category-list .btn.primary:hover,
+#category-list .btn.primary:active {
+  border-color: #ec4899;
+  background: #fdf2f8;
+}
+
+.btn.secondary {
+  background: #f1f5f9;
+  color: #0f172a;
+  border: 1.5px solid #cbd5e1;
+  text-align: center;
+  margin-top: 8px;
+}
+
+.answer-btn {
+  background: #f8fafc;
+  color: #0f172a;
+  border: 2px solid #e2e8f0;
+  line-height: 1.35;
+}
+
+.answer-btn.selected {
+  background: #eff6ff;
+  border-color: #2563eb;
+  color: #1d4ed8;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.12);
+}
+
+.hidden {
+  display: none !important;
+}
+
+.score-big {
+  font-size: 2.5rem;
+  font-weight: 900;
+  text-align: center;
+  background: linear-gradient(135deg, #ec4899 0%, #4f46e5 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin: 4px 0 0;
+  line-height: 1.1;
+}
+
+.percent-text {
+  text-align: center;
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin: 0;
+  color: #334155;
+}
+
+.status-msg {
+  text-align: center;
+  font-size: 0.82rem;
+  color: #64748b;
+  margin: 0;
+}
+
+.review-item {
+  padding: 13px 14px;
+  border-radius: 12px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-left: 5px solid #94a3b8;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  color: #1e293b;
+}
+
+.review-item.ok {
+  background: #f0fdf4;
+  border-color: #bbf7d0;
+  border-left-color: #16a34a;
+}
+
+.review-item.bad {
+  background: #fef2f2;
+  border-color: #fecaca;
+  border-left-color: #dc2626;
+}
+
+#start-round2-btn {
+  width: 100%;
+  max-width: 320px;
+}

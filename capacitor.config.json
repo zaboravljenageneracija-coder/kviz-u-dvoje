@@ -1,0 +1,6 @@
+{
+  "appId": "com.kvizudvoje.app",
+  "appName": "Kviz u dvoje",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}

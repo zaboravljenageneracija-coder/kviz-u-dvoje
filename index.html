@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Kviz u dvoje</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <!-- EKRAN 1: Početni -->
+    <div id="start-screen" class="screen active">
+      <h1>Kviz u dvoje</h1>
+      <p class="subtitle">Upišite imena i odaberite kategoriju</p>
+      <input type="text" id="name1" placeholder="Osoba 1 (npr. Marko)" autocomplete="off">
+      <input type="text" id="name2" placeholder="Osoba 2 (npr. Ana)" autocomplete="off">
+      <div id="category-list" class="stack"></div>
+    </div>
+
+    <!-- EKRAN 2: Pitanja (Krug 1 i Krug 2) -->
+    <div id="quiz-screen" class="screen">
+      <div class="header">
+        <span id="round-label"></span>
+        <span id="progress">1 / 5</span>
+      </div>
+      <h2 id="question-text"></h2>
+      <div id="answers-container" class="stack"></div>
+      <button id="next-btn" class="btn primary hidden">Dalje</button>
+    </div>
+
+    <!-- EKRAN 3: Predaja mobitela -->
+    <div id="handoff-screen" class="screen center">
+      <h1>Predaj mobitel!</h1>
+      <p id="handoff-text" class="subtitle"></p>
+      <button id="start-round2-btn" class="btn primary">Spremna / Spreman sam</button>
+    </div>
+
+    <!-- EKRAN 4: Rezultati -->
+    <div id="result-screen" class="screen">
+      <h1>Rezultat</h1>
+      <p id="score-text" class="score-big"></p>
+      <p id="percent-text" class="percent-text"></p>
+      <p id="mail-status" class="status-msg"></p>
+      <div id="review-list" class="stack"></div>
+      <button id="restart-btn" class="btn secondary">Nova igra</button>
+    </div>
+  </div>
+
+  <script src="pitanja.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

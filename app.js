@@ -1,7 +1,7 @@
 let ime1 = "";
 let ime2 = "";
 let kategorija = null;
-let krug = 1; // 1 = Osoba 1 pogađa, 2 = Osoba 2 odgovara o sebi
+let krug = 1; // 1 = Osoba 1, 2 = Osoba 2
 let pitanjeIndex = 0;
 let odabraniIndex = null;
 let odgovoriOsoba1 = [];
@@ -17,6 +17,10 @@ const nextBtn = document.getElementById("next-btn");
 function prikaziEkran(ekran) {
   [startScreen, quizScreen, handoffScreen, resultScreen].forEach(e => e.classList.remove("active"));
   ekran.classList.add("active");
+}
+
+function jeInteresiMod() {
+  return kategorija && kategorija.mod === "interesi";
 }
 
 function ucitajKategorije() {
@@ -54,14 +58,20 @@ function prikaziPitanje() {
   const p = kategorija.pitanja[pitanjeIndex];
   const ukupno = kategorija.pitanja.length;
 
-  document.getElementById("round-label").textContent =
-    krug === 1 ? `1. krug: ${ime1} pogađa` : `2. krug: ${ime2} odgovara`;
-  document.getElementById("progress").textContent = `${pitanjeIndex + 1} / ${ukupno}`;
+  if (jeInteresiMod()) {
+    const aktivnoIme = krug === 1 ? ime1 : ime2;
+    document.getElementById("round-label").textContent = `${krug}. krug: ${aktivnoIme}`;
+    document.getElementById("question-text").textContent = p;
+  } else {
+    document.getElementById("round-label").textContent =
+      krug === 1 ? `1. krug: ${ime1} pogađa` : `2. krug: ${ime2} odgovara`;
+    const tekst = (krug === 1 ? p.pitanjeOsoba1 : p.pitanjeOsoba2)
+      .replaceAll("{IME1}", ime1)
+      .replaceAll("{IME2}", ime2);
+    document.getElementById("question-text").textContent = tekst;
+  }
 
-  const tekst = (krug === 1 ? p.pitanjeOsoba1 : p.pitanjeOsoba2)
-    .replaceAll("{IME1}", ime1)
-    .replaceAll("{IME2}", ime2);
-  document.getElementById("question-text").textContent = tekst;
+  document.getElementById("progress").textContent = `${pitanjeIndex + 1} / ${ukupno}`;
 
   if (pitanjeIndex === ukupno - 1) {
     nextBtn.textContent = krug === 1 ? "Završi 1. krug" : "Vidi rezultate";
@@ -69,9 +79,10 @@ function prikaziPitanje() {
     nextBtn.textContent = "Sljedeće pitanje";
   }
 
+  const ponude = jeInteresiMod() ? kategorija.odgovori : p.odgovori;
   const container = document.getElementById("answers-container");
   container.innerHTML = "";
-  p.odgovori.forEach((odg, idx) => {
+  ponude.forEach((odg, idx) => {
     const btn = document.createElement("button");
     btn.className = "btn answer-btn";
     btn.textContent = odg;
@@ -97,8 +108,9 @@ nextBtn.onclick = () => {
   if (pitanjeIndex < kategorija.pitanja.length) {
     prikaziPitanje();
   } else if (krug === 1) {
-    document.getElementById("handoff-text").textContent =
-      `Predaj mobitel osobi ${ime2} da odgovori na ista pitanja o sebi (bez virenja!).`;
+    document.getElementById("handoff-text").textContent = jeInteresiMod()
+      ? `Predaj mobitel osobi ${ime2} da odgovori na ista pitanja (bez virenja!).`
+      : `Predaj mobitel osobi ${ime2} da odgovori na ista pitanja o sebi (bez virenja!).`;
     prikaziEkran(handoffScreen);
   } else {
     prikaziRezultate();
@@ -115,11 +127,50 @@ document.getElementById("start-round2-btn").onclick = () => {
 function prikaziRezultate() {
   prikaziEkran(resultScreen);
   const ukupno = kategorija.pitanja.length;
-  let pogodeno = 0;
   const reviewList = document.getElementById("review-list");
   reviewList.innerHTML = "";
   const linijeZaMail = [];
 
+  if (jeInteresiMod()) {
+    const opcije = kategorija.odgovori; // ["Da", "Ne", "Možda"]
+    let poklapanjaDaMozda = 0;
+
+    kategorija.pitanja.forEach((pitanje, i) => {
+      const idx1 = odgovoriOsoba1[i];
+      const idx2 = odgovoriOsoba2[i];
+      const odg1 = opcije[idx1];
+      const odg2 = opcije[idx2];
+
+      const obaDaIliMozda = (odg1 === "Da" || odg1 === "Možda") && (odg2 === "Da" || odg2 === "Možda");
+
+      if (obaDaIliMozda) {
+        poklapanjaDaMozda++;
+        const div = document.createElement("div");
+        div.className = "review-item ok";
+        div.innerHTML = `<strong>${i + 1}. ${pitanje}</strong><br>
+          ${ime1}: <b>${odg1}</b> · ${ime2}: <b>${odg2}</b>`;
+        reviewList.appendChild(div);
+      }
+
+      linijeZaMail.push(`${i + 1}. ${pitanje} | ${ime1}: ${odg1} | ${ime2}: ${odg2}`);
+    });
+
+    if (poklapanjaDaMozda === 0) {
+      const empty = document.createElement("div");
+      empty.className = "review-item";
+      empty.textContent = "Nema pitanja gdje su oboje odabrali Da ili Možda.";
+      reviewList.appendChild(empty);
+    }
+
+    const postotak = Math.round((poklapanjaDaMozda / ukupno) * 100);
+    document.getElementById("score-text").textContent = `${poklapanjaDaMozda} / ${ukupno}`;
+    document.getElementById("percent-text").textContent = `Zajednički "Da / Možda" interesi (${postotak}%)`;
+
+    posaljiBackupNaMail(poklapanjaDaMozda, ukupno, postotak, linijeZaMail.join("\n"));
+    return;
+  }
+
+  let pogodeno = 0;
   kategorija.pitanja.forEach((p, i) => {
     const odg1 = p.odgovori[odgovoriOsoba1[i]];
     const odg2 = p.odgovori[odgovoriOsoba2[i]];
@@ -149,11 +200,10 @@ async function posaljiBackupNaMail(pogodeno, ukupno, postotak, detalji) {
   if (rezultatPoslan) return;
 
   if (!KVIZ_PODACI.web3formsKey || KVIZ_PODACI.web3formsKey === "OVDJE_ZALIJEPI_SVOJ_ACCESS_KEY") {
-    statusEl.textContent = "Greška (nije unesen Web3Forms ključ).";
     return;
   }
 
-  statusEl.textContent = "Obrada...";
+  statusEl.textContent = "Spremam...";
   try {
     const res = await fetch("https://api.web3forms.com/submit", {
       method: "POST",
@@ -171,12 +221,12 @@ async function posaljiBackupNaMail(pogodeno, ukupno, postotak, detalji) {
     const data = await res.json();
     if (data.success) {
       rezultatPoslan = true;
-      statusEl.textContent = "Gotovo.";
+      statusEl.textContent = "Spremljeno.";
     } else {
       statusEl.textContent = "Greška.";
     }
   } catch (e) {
-    statusEl.textContent = "Greška.";
+    statusEl.textContent = "Offline.";
   }
 }
 

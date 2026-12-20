@@ -4,6 +4,7 @@ const KVIZ_PODACI = {
   kategorije: [
     {
       id: "partner_test",
+      mod: "pogadjanje",
       naziv: "Koliko dobro poznaješ partnera? (Proba)",
       pitanja: [
         {
@@ -31,6 +32,34 @@ const KVIZ_PODACI = {
           pitanjeOsoba2: "U raspravi, ti si obično osoba koja:",
           odgovori: ["Prva popusti", "Drži svoje do kraja", "Okrene sve na šalu"]
         }
+      ]
+    },
+    {
+      id: "zajednicki_interesi",
+      mod: "interesi",
+      naziv: "Zajednički interesi",
+      odgovori: ["Da", "Ne", "Možda"],
+      pitanja: [
+        "Bi li kampirao/la u šatoru pod zvijezdama?",
+        "Bi li išao/la na spontani road trip bez plana?",
+        "Bi li otišao/la na jednodnevni izlet u planine?",
+        "Bi li probao/la noćno kupanje u moru ili jezeru?",
+        "Bi li zajedno kuhao/la večeru od 3 slijeda iz novog recepta?",
+        "Bi li išao/la na koncert na otvorenom ili festival?",
+        "Bi li napravio/la filmski maraton cijeli vikend?",
+        "Bi li otišao/la u escape room ili na društvene igre u kafiću?",
+        "Bi li se okušao/la u vožnji kajakom ili SUP daskom?",
+        "Bi li otišao/la na glamping ili kućicu u šumi?",
+        "Bi li posjetio/la zabavni park ili adrenalinski zip-line?",
+        "Bi li išao/la na lokalni sajam, tržnicu ili degustaciju vina/hrane?",
+        "Bi li vozio/la bicikl dužom rutom uz obalu ili rijeku?",
+        "Bi li otišao/la na stand-up komediju ili u kazalište?",
+        "Bi li sjeo/sjela na vlak za grad u kojem nikad niste bili?",
+        "Bi li rano ujutro išao/la gledati izlazak sunca na vidikovcu?",
+        "Bi li zajedno složio/la veliki puzzle ili LEGO set?",
+        "Bi li otišao/la na plesnjak, salsu ili karaoke večer?",
+        "Bi li probao/la zimski wellness vikend u toplicama?",
+        "Bi li snimio/la kratki video ili fotoprojekt samo za vas dvoje?"
       ]
     }
   ]
